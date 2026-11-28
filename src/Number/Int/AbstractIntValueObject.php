@@ -26,8 +26,6 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @throws NotMultipleOf
      *
      * @psalm-pure
-     *
-     * @phpstan-ignore method.missingOverride
      */
     public function __construct(IntValueObject|int $value)
     {

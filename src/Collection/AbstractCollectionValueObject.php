@@ -30,8 +30,6 @@ abstract class AbstractCollectionValueObject implements IteratorAggregate, Colle
      * @throws TooManyItems
      *
      * @psalm-mutation-free
-     *
-     * @phpstan-ignore method.missingOverride
      */
     public function __construct(array $items)
     {

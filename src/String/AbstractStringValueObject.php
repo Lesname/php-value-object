@@ -22,8 +22,6 @@ abstract class AbstractStringValueObject implements StringValueObject
      * @throws TooLong
      *
      * @psalm-pure
-     *
-     * @phpstan-ignore method.missingOverride
      */
     public function __construct(StringValueObject|string $value)
     {
