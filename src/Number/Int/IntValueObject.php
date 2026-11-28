@@ -21,7 +21,7 @@ interface IntValueObject extends NumberValueObject
     public function __construct(IntValueObject|int $value);
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function format(string $thousandSeparator = ','): string;
 

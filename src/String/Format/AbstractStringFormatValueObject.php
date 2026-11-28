@@ -21,8 +21,6 @@ abstract class AbstractStringFormatValueObject extends AbstractStringValueObject
      * @throws TooShort
      *
      * @psalm-pure
-     *
-     * @phpstan-ignore method.missingOverride
      */
     public function __construct(StringValueObject|string $value)
     {

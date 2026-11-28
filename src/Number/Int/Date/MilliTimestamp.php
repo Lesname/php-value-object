@@ -34,22 +34,6 @@ final class MilliTimestamp extends AbstractIntValueObject
     }
 
     /**
-     * @throws MaxOutBounds
-     * @throws MinOutBounds
-     * @throws NotMultipleOf
-     *
-     * @psalm-impure
-     *
-     * @deprecated
-     *
-     * @psalm-suppress ImpureFunctionCall
-     */
-    public static function now(): self
-    {
-        return new self((int)floor(microtime(true) * 1_000));
-    }
-
-    /**
      * @psalm-pure
      */
     #[Override]

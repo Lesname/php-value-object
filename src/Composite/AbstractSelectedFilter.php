@@ -12,6 +12,8 @@ use LesValueObject\Enum\FilterMode;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 abstract class AbstractSelectedFilter extends AbstractCompositeValueObject
 {

@@ -12,7 +12,7 @@ interface WrappedCompositeValueObject extends CompositeValueObject
     /**
      * @param array<string, mixed> $data
      *
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function __construct(array $data);
 }

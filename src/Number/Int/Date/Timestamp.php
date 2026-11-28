@@ -34,22 +34,6 @@ final class Timestamp extends AbstractIntValueObject
     }
 
     /**
-     * @throws MaxOutBounds
-     * @throws MinOutBounds
-     * @throws NotMultipleOf
-     *
-     * @psalm-impure
-     *
-     * @deprecated
-     *
-     * @psalm-suppress ImpureFunctionCall
-     */
-    public static function now(): self
-    {
-        return new self(time());
-    }
-
-    /**
      * @psalm-pure
      */
     #[Override]

@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace LesValueObject\Collection;
 
 use Override;
-use ArrayIterator;
-use RuntimeException;
 use IteratorAggregate;
 use LesValueObject\Collection\Exception\TooFewItems;
 use LesValueObject\Collection\Exception\TooManyItems;
@@ -32,8 +30,6 @@ abstract class AbstractCollectionValueObject implements IteratorAggregate, Colle
      * @throws TooManyItems
      *
      * @psalm-mutation-free
-     *
-     * @phpstan-ignore method.missingOverride
      */
     public function __construct(array $items)
     {

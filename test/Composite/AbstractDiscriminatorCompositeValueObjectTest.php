@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace LesValueObjectTest\Composite;
 
-use LesValueObject\Enum\ContentType;
-use LesValueObject\Enum\CountryCode;
+use LesValueObject\Enum\CountryCode3;
 use LesValueObject\Number\Int\Date\Timestamp;
 use LesValueObject\Number\Int\Date\MilliTimestamp;
 use LesValueObject\Composite\Exception\MissingBranch;
@@ -19,12 +18,12 @@ class AbstractDiscriminatorCompositeValueObjectTest extends TestCase
 {
     public function testNoIssues(): void
     {
-        $type = CountryCode::Netherlands;
+        $type = CountryCode3::Netherlands;
         $time = new MilliTimestamp(1);
 
         $class = new class ($type, $time) extends AbstractDiscriminatorCompositeValueObject {
             public function __construct(
-                public readonly CountryCode $type,
+                public readonly CountryCode3 $type,
                 public readonly MilliTimestamp | Timestamp $time,
             ) {
                 parent::__construct();
@@ -43,8 +42,8 @@ class AbstractDiscriminatorCompositeValueObjectTest extends TestCase
             public static function getDiscriminatingMapping(): array
             {
                 return [
-                    CountryCode::Netherlands->value => MilliTimestamp::class,
-                    CountryCode::Belgium->value => Timestamp::class,
+                    CountryCode3::Netherlands->value => MilliTimestamp::class,
+                    CountryCode3::Belgium->value => Timestamp::class,
                 ];
             }
         };
@@ -56,12 +55,12 @@ class AbstractDiscriminatorCompositeValueObjectTest extends TestCase
     {
         $this->expectException(MissingBranch::class);
 
-        $type = CountryCode::Nepal;
+        $type = CountryCode3::Nepal;
         $time = new MilliTimestamp(1);
 
         new class ($type, $time) extends AbstractDiscriminatorCompositeValueObject {
             public function __construct(
-                public readonly CountryCode $type,
+                public readonly CountryCode3 $type,
                 public readonly MilliTimestamp | Timestamp $time,
             ) {
                 parent::__construct();
@@ -80,8 +79,8 @@ class AbstractDiscriminatorCompositeValueObjectTest extends TestCase
             public static function getDiscriminatingMapping(): array
             {
                 return [
-                    CountryCode::Netherlands->value => MilliTimestamp::class,
-                    CountryCode::Belgium->value => Timestamp::class,
+                    CountryCode3::Netherlands->value => MilliTimestamp::class,
+                    CountryCode3::Belgium->value => Timestamp::class,
                 ];
             }
         };
@@ -91,12 +90,12 @@ class AbstractDiscriminatorCompositeValueObjectTest extends TestCase
     {
         $this->expectException(BranchMismatch::class);
 
-        $type = CountryCode::Belgium;
+        $type = CountryCode3::Belgium;
         $time = new MilliTimestamp(1);
 
         new class ($type, $time) extends AbstractDiscriminatorCompositeValueObject {
             public function __construct(
-                public readonly CountryCode $type,
+                public readonly CountryCode3 $type,
                 public readonly MilliTimestamp | Timestamp $time,
             ) {
                 parent::__construct();
@@ -115,8 +114,8 @@ class AbstractDiscriminatorCompositeValueObjectTest extends TestCase
             public static function getDiscriminatingMapping(): array
             {
                 return [
-                    CountryCode::Netherlands->value => MilliTimestamp::class,
-                    CountryCode::Belgium->value => Timestamp::class,
+                    CountryCode3::Netherlands->value => MilliTimestamp::class,
+                    CountryCode3::Belgium->value => Timestamp::class,
                 ];
             }
         };

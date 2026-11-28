@@ -16,14 +16,16 @@ interface StringValueObject extends ValueObject, Stringable
     public string $value { get; }
 
     /**
-     * @psalm-mutation-free
+     * @psalm-capabilities read-props
+     *
+     * @psalm-pure
      */
     public function __construct(StringValueObject|string $value);
 
     /**
      * @psalm-mutation-free
      */
-    public function isEqual(Stringable|string $value): bool;
+    public function isEqual(StringValueObject|string $value): bool;
 
     /**
      * @psalm-pure
@@ -36,7 +38,7 @@ interface StringValueObject extends ValueObject, Stringable
     public static function getMaximumLength(): int;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     #[Override]
     public function __toString(): string;

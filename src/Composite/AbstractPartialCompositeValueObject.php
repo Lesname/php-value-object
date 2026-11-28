@@ -8,6 +8,8 @@ use Override;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated use Partial\AbstractPartialCompositeValueObject
  */
 abstract class AbstractPartialCompositeValueObject implements CompositeValueObject
 {

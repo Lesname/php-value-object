@@ -37,22 +37,6 @@ final class MilliTimestampTest extends TestCase
      * @throws MinOutBounds
      * @throws NotMultipleOf
      */
-    public function testNow(): void
-    {
-        $datetime = MilliTimestamp::fromDateTime(new DateTime());
-        $now = MilliTimestamp::now();
-
-        $diff = abs($now->value - $datetime->value);
-
-        // Allow for 1 ms leeway
-        self::assertTrue($diff <= 1);
-    }
-
-    /**
-     * @throws MaxOutBounds
-     * @throws MinOutBounds
-     * @throws NotMultipleOf
-     */
     public function testToMilliTimestamp(): void
     {
         $timestamp = new MilliTimestamp(654321);

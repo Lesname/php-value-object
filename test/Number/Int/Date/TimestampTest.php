@@ -36,16 +36,6 @@ final class TimestampTest extends TestCase
      * @throws MinOutBounds
      * @throws NotMultipleOf
      */
-    public function testNow(): void
-    {
-        self::assertSame(time(), Timestamp::now()->value);
-    }
-
-    /**
-     * @throws MaxOutBounds
-     * @throws MinOutBounds
-     * @throws NotMultipleOf
-     */
     public function testToMilliTimestamp(): void
     {
         $timestamp = new Timestamp(321);
