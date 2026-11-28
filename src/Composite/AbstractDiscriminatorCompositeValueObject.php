@@ -13,6 +13,8 @@ use LesValueObject\Composite\Exception\BranchMismatch;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated move to Discriminator\DiscriminatorCompositeValueObject
  */
 abstract class AbstractDiscriminatorCompositeValueObject extends AbstractCompositeValueObject
 {
