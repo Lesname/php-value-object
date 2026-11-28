@@ -34,7 +34,6 @@
   <file src="src/Number/Int/Date/MilliTimestamp.php">
     <InvalidOperand>
       <code><![CDATA[$this->value / 1_000]]></code>
-      <code><![CDATA[microtime(true) * 1_000]]></code>
     </InvalidOperand>
   </file>
   <file src="src/Number/NumberValueObject.php">
