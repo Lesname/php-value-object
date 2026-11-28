@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace LesValueObject\Collection;
 
 use Override;
-use ArrayIterator;
-use RuntimeException;
 use IteratorAggregate;
 use LesValueObject\Collection\Exception\TooFewItems;
 use LesValueObject\Collection\Exception\TooManyItems;

@@ -22,12 +22,12 @@ interface FloatValueObject extends NumberValueObject
     public function __construct(FloatValueObject|float $value);
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function round(int $precision = 0, RoundingMode $mode = RoundingMode::HalfAwayFromZero): float;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function format(int $decimals, string $decimalSeparator = '.', string $thousandSeparator = ','): string;
 

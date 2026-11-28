@@ -37,7 +37,7 @@ interface CollectionValueObject extends ValueObject, Countable, Traversable
     /**
      * @return array<int, T>
      *
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function toArray(): array;
 

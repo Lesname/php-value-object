@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace LesValueObject\String;
 
 use Override;
-use Stringable;
 use RuntimeException;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
@@ -28,7 +27,9 @@ abstract class AbstractStringValueObject implements StringValueObject
      */
     public function __construct(StringValueObject|string $value)
     {
-        $value = (string)$value;
+        if ($value instanceof StringValueObject) {
+            $value = $value->value;
+        }
 
         $length = static::getStringLength($value);
 
@@ -44,9 +45,11 @@ abstract class AbstractStringValueObject implements StringValueObject
     }
 
     #[Override]
-    public function isEqual(Stringable|string $value): bool
+    public function isEqual(StringValueObject|string $value): bool
     {
-        return $this->value === (string)$value;
+        $compareValue = (string)$value;
+
+        return $this->value === $compareValue;
     }
 
     /**
@@ -63,12 +66,18 @@ abstract class AbstractStringValueObject implements StringValueObject
         return $length;
     }
 
+    /**
+     * @psalm-capabilities read-props
+     */
     #[Override]
     public function __toString(): string
     {
         return $this->value;
     }
 
+    /**
+     * @psalm-capabilities read-props
+     */
     #[Override]
     public function jsonSerialize(): string
     {

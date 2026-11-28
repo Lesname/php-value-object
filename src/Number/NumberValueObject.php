@@ -30,37 +30,37 @@ interface NumberValueObject extends ValueObject
     public static function getMaximumValue(): float | int;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function isGreaterThan(NumberValueObject | float | int $value): bool;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function isLowerThan(NumberValueObject | float | int $value): bool;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function isSame(NumberValueObject | float | int $value): bool;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function diff(NumberValueObject | float | int $with): float | int;
 
     /**
-     * @psalm-mutation-free
+     * @psalm-capabilities read-props
      */
     public function subtract(NumberValueObject | float | int $value): float | int;
 
     /**
-     * @psalm-mutation-free
+     * @psalm-capabilities read-props
      */
     public function append(NumberValueObject | float | int $value): float | int;
 
     /**
-     * @psalm-mutation-free
+     * @psalm-capabilities read-props
      */
     #[Override]
     public function __toString(): string;

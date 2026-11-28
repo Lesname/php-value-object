@@ -6,7 +6,6 @@ namespace LesValueObject\Composite\Signature;
 
 use Override;
 use Traversable;
-use ArrayIterator;
 use IteratorAggregate;
 use LesValueObject\ValueObject;
 use LesValueObject\Composite\WrappedCompositeValueObject;

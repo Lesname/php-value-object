@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.0-beta19@7e751c06a756fa64dc4c759c09fe4a173afcb433">
-  <file src="src/Collection/AbstractCollectionValueObject.php">
-    <MixedArgument>
-      <code><![CDATA[static::getMaximumSize()]]></code>
-      <code><![CDATA[static::getMinimumSize()]]></code>
-    </MixedArgument>
-  </file>
+<files psalm-version="7.23.0@c966ac090b283e6650535cb0029ad62ece4535bb">
   <file src="src/Composite/DynamicCompositeValueObject.php">
     <InvalidOverride>
       <code><![CDATA[#[Override]]]></code>
@@ -20,9 +14,6 @@
     </MoreSpecificImplementedParamType>
   </file>
   <file src="src/Number/Float/AbstractFloatValueObject.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
     <InvalidOperand>
       <code><![CDATA[$this->value + $this->getUsableValue($value)]]></code>
       <code><![CDATA[$this->value - $this->getUsableValue($value)]]></code>
@@ -31,17 +22,8 @@
     <InvalidOverride>
       <code><![CDATA[#[Override]]]></code>
     </InvalidOverride>
-    <MixedArgument>
-      <code><![CDATA[static::getMaximumValue()]]></code>
-      <code><![CDATA[static::getMinimumValue()]]></code>
-      <code><![CDATA[static::getMultipleOf()]]></code>
-      <code><![CDATA[static::getMultipleOf()]]></code>
-    </MixedArgument>
   </file>
   <file src="src/Number/Int/AbstractIntValueObject.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
     <InvalidOperand>
       <code><![CDATA[$this->value + $this->getUsableValue($value)]]></code>
       <code><![CDATA[$this->value - $this->getUsableValue($value)]]></code>
@@ -59,15 +41,6 @@
     <InvalidOverride>
       <code><![CDATA[#[Override]]]></code>
     </InvalidOverride>
-  </file>
-  <file src="src/String/AbstractStringValueObject.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
-    <MixedArgument>
-      <code><![CDATA[static::getMaximumLength()]]></code>
-      <code><![CDATA[static::getMinimumLength()]]></code>
-    </MixedArgument>
   </file>
   <file src="src/String/Format/SearchTerm.php">
     <ArgumentTypeCoercion>
