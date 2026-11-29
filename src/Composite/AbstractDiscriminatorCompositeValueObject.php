@@ -5,18 +5,18 @@ declare(strict_types=1);
 namespace LesValueObject\Composite;
 
 use RuntimeException;
-use LesValueObject\ValueObject;
 use LesValueObject\Enum\EnumValueObject;
 use LesValueObject\String\StringValueObject;
 use LesValueObject\Composite\Exception\MissingBranch;
 use LesValueObject\Composite\Exception\BranchMismatch;
+use LesValueObject\Composite\Discriminator\DiscriminatorCompositeValueObject;
 
 /**
  * @psalm-immutable
  *
  * @deprecated move to Discriminator\DiscriminatorCompositeValueObject
  */
-abstract class AbstractDiscriminatorCompositeValueObject extends AbstractCompositeValueObject
+abstract class AbstractDiscriminatorCompositeValueObject extends AbstractCompositeValueObject implements DiscriminatorCompositeValueObject
 {
     /**
      * @throws BranchMismatch
@@ -48,21 +48,4 @@ abstract class AbstractDiscriminatorCompositeValueObject extends AbstractComposi
             throw new BranchMismatch($mapping[$discriminator->value], $property::class);
         }
     }
-
-    /**
-     * @psalm-pure
-     */
-    abstract public static function getDiscriminatingField(): string;
-
-    /**
-     * @psalm-pure
-     */
-    abstract public static function getDiscriminatingProperty(): string;
-
-    /**
-     * @return array<string, class-string<ValueObject>>
-     *
-     * @psalm-pure
-     */
-    abstract public static function getDiscriminatingMapping(): array;
 }
