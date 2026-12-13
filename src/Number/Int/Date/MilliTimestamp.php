@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\Number\Int\Date;
 
 use Override;
+use Time\Duration;
 use DateTimeImmutable;
 use DateTimeInterface;
 use LesValueObject\Enum\Timezone;
@@ -31,6 +32,13 @@ final class MilliTimestamp extends AbstractIntValueObject
     public static function fromDateTime(DateTimeInterface $dateTime): self
     {
         return new self((int)$dateTime->format('Uv'));
+    }
+
+    public function addDuration(Duration $duration): self
+    {
+        $append = $duration->seconds * ($duration->negative ? -1 : 1);
+
+        return new self($this->value + $append);
     }
 
     /**
