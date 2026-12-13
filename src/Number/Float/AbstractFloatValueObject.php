@@ -115,7 +115,6 @@ abstract class AbstractFloatValueObject implements FloatValueObject
     {
         $string = (string)$float;
 
-        // @phpstan-ignore possiblyImpure.functionCall
         if (preg_match('/0E-(?<size>\d+)$/', $string, $matches) === 1) {
             return sprintf("%.{$matches['size']}f", $float);
         }
