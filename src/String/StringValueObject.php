@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\String;
 
 use Override;
+use NoDiscard;
 use Stringable;
 use LesValueObject\ValueObject;
 
@@ -25,21 +26,25 @@ interface StringValueObject extends ValueObject, Stringable
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     public function isEqual(StringValueObject|string $value): bool;
 
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function getMinimumLength(): int;
 
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function getMaximumLength(): int;
 
     /**
      * @psalm-capabilities read-props
      */
     #[Override]
+    #[NoDiscard]
     public function __toString(): string;
 }

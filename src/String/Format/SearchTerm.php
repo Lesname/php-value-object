@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\String\Format;
 
 use Override;
+use NoDiscard;
 use LesValueObject\Attribute\DocExample;
 
 /**
@@ -17,6 +18,7 @@ final class SearchTerm extends AbstractRegexStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getRegularExpression(): string
     {
         return '/^.*[a-zA-Z0-9]{2}.*$/';
@@ -26,6 +28,7 @@ final class SearchTerm extends AbstractRegexStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMinimumLength(): int
     {
         return 2;
@@ -35,6 +38,7 @@ final class SearchTerm extends AbstractRegexStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMaximumLength(): int
     {
         return 50;
@@ -44,6 +48,7 @@ final class SearchTerm extends AbstractRegexStringFormatValueObject
      * @param class-string<StringFormatValueObject> $format
      *
      */
+    #[NoDiscard]
     public function matchesFormat(string $format): bool
     {
         return $format::isFormat((string)$this);
@@ -52,6 +57,7 @@ final class SearchTerm extends AbstractRegexStringFormatValueObject
     /**
      * @param string $regex
      */
+    #[NoDiscard]
     public function matchesRegex(string $regex): bool
     {
         return preg_match($regex, (string)$this) === 1;
@@ -64,6 +70,7 @@ final class SearchTerm extends AbstractRegexStringFormatValueObject
      *
      * @template T of StringFormatValueObject
      */
+    #[NoDiscard]
     public function toFormat(string $format): object
     {
         return new $format((string)$this);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\Number\Int\Date;
 
 use Override;
+use NoDiscard;
 use Time\Duration;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -29,11 +30,13 @@ final class Timestamp extends AbstractIntValueObject
      *
      * @psalm-suppress ImpureMethodCall
      */
+    #[NoDiscard]
     public static function fromDateTime(DateTimeInterface $dateTime): self
     {
         return new self($dateTime->getTimestamp());
     }
 
+    #[NoDiscard]
     public function addDuration(Duration $duration): self
     {
         $append = $duration->seconds * ($duration->negative ? -1 : 1);
@@ -45,6 +48,7 @@ final class Timestamp extends AbstractIntValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMinimumValue(): int
     {
         return 0;
@@ -54,6 +58,7 @@ final class Timestamp extends AbstractIntValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMaximumValue(): int
     {
         return PHP_INT_MAX;
@@ -66,6 +71,7 @@ final class Timestamp extends AbstractIntValueObject
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     public function toMilliTimestamp(): MilliTimestamp
     {
         return new MilliTimestamp($this->value * 1_000);
@@ -78,6 +84,7 @@ final class Timestamp extends AbstractIntValueObject
      *
      * @psalm-suppress ImpureMethodCall
      */
+    #[NoDiscard]
     public function toDateTime(Timezone $timezone): DateTimeInterface
     {
         return (new DateTimeImmutable('@' . $this->value))

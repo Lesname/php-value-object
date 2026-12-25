@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\Collection;
 
 use Countable;
+use NoDiscard;
 use LesValueObject\ValueObject;
 use Traversable;
 
@@ -27,11 +28,13 @@ interface CollectionValueObject extends ValueObject, Countable, Traversable
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function getMinimumSize(): int;
 
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function getMaximumSize(): int;
 
     /**
@@ -39,6 +42,7 @@ interface CollectionValueObject extends ValueObject, Countable, Traversable
      *
      * @psalm-capabilities read-props
      */
+    #[NoDiscard]
     public function toArray(): array;
 
     /**
@@ -46,5 +50,6 @@ interface CollectionValueObject extends ValueObject, Countable, Traversable
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function getItemType(): string;
 }

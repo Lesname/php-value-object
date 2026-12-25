@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\Number\Int;
 
 use Override;
+use NoDiscard;
 use LesValueObject\Number\NumberValueObject;
 use LesValueObject\Number\Exception\MinOutBounds;
 use LesValueObject\Number\Exception\MaxOutBounds;
@@ -52,6 +53,7 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function format(string $thousandSeparator = ','): string
     {
         return number_format($this->value, 0, thousands_separator: $thousandSeparator);
@@ -61,6 +63,7 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMultipleOf(): int|float
     {
         return 1;
@@ -70,12 +73,14 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function __toString(): string
     {
         return (string)$this->value;
     }
 
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): float | int
     {
         return $this->value;
@@ -85,6 +90,7 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function isGreaterThan(NumberValueObject|float|int $value): bool
     {
         return $this->value > $this->getUsableValue($value);
@@ -94,6 +100,7 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function isLowerThan(NumberValueObject|float|int $value): bool
     {
         return $this->value < $this->getUsableValue($value);
@@ -112,6 +119,7 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function diff(NumberValueObject|float|int $with): float|int
     {
         if ($with instanceof NumberValueObject) {
@@ -125,6 +133,7 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function subtract(NumberValueObject|float|int $value): float | int
     {
         return $this->value - $this->getUsableValue($value);
@@ -134,6 +143,7 @@ abstract class AbstractIntValueObject implements IntValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function append(NumberValueObject|float|int $value): float | int
     {
         return $this->value + $this->getUsableValue($value);
@@ -142,6 +152,7 @@ abstract class AbstractIntValueObject implements IntValueObject
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     protected function getUsableValue(NumberValueObject|float|int $value): float | int
     {
         if (is_float($value) || is_int($value)) {
@@ -154,12 +165,14 @@ abstract class AbstractIntValueObject implements IntValueObject
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     #[Override]
     abstract public static function getMinimumValue(): int;
 
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     #[Override]
     abstract public static function getMaximumValue(): int;
 }

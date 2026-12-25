@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesValueObject\String\Format;
 
+use NoDiscard;
 use LesValueObject\String\StringValueObject;
 use LesValueObject\String\AbstractStringValueObject;
 use LesValueObject\String\Exception\TooLong;
@@ -34,6 +35,7 @@ abstract class AbstractStringFormatValueObject extends AbstractStringValueObject
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     protected static function isLengthAllowed(string $input): bool
     {
         $length = self::getStringLength($input);
