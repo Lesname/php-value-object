@@ -74,7 +74,7 @@ final class MilliTimestamp extends AbstractIntValueObject
     #[NoDiscard]
     public function toDateTime(Timezone $timezone): DateTimeInterface
     {
-        return (new DateTimeImmutable('@' . ($this->value / 1_000)))
+        return (new DateTimeImmutable('@' . number_format(($this->value / 1_000), 3)))
             ->setTimezone($timezone->asDateTimeZone());
     }
 
