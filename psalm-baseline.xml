@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.23.0@c966ac090b283e6650535cb0029ad62ece4535bb">
+<files psalm-version="7.52.0@3faa0bb8e358d7d6ffbbbc497bf350ce1093364e">
   <file src="src/Composite/DynamicCompositeValueObject.php">
     <InvalidOverride>
       <code><![CDATA[#[Override]]]></code>
@@ -30,16 +30,6 @@
       <code><![CDATA[$value % static::getMultipleOf()]]></code>
       <code><![CDATA[$with - $this->value]]></code>
     </InvalidOperand>
-  </file>
-  <file src="src/Number/Int/Date/MilliTimestamp.php">
-    <InvalidOperand>
-      <code><![CDATA[$this->value / 1_000]]></code>
-    </InvalidOperand>
-  </file>
-  <file src="src/Number/NumberValueObject.php">
-    <InvalidOverride>
-      <code><![CDATA[#[Override]]]></code>
-    </InvalidOverride>
   </file>
   <file src="src/String/Format/SearchTerm.php">
     <ArgumentTypeCoercion>

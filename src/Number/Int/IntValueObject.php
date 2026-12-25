@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\Number\Int;
 
 use Override;
+use NoDiscard;
 use LesValueObject\Number\NumberValueObject;
 
 /**
@@ -23,17 +24,20 @@ interface IntValueObject extends NumberValueObject
     /**
      * @psalm-capabilities read-props
      */
+    #[NoDiscard]
     public function format(string $thousandSeparator = ','): string;
 
     /**
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMinimumValue(): int;
 
     /**
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMaximumValue(): int;
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\String\Format\Resource;
 
 use Override;
+use NoDiscard;
 use LesValueObject\Attribute\DocExample;
 use LesValueObject\String\Format\AbstractRegexStringFormatValueObject;
 
@@ -25,6 +26,7 @@ final class Identifier extends AbstractRegexStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getRegularExpression(): string
     {
         return '/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|[1-9][0-9]*)$/';
@@ -34,6 +36,7 @@ final class Identifier extends AbstractRegexStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMinimumLength(): int
     {
         return 1;
@@ -43,6 +46,7 @@ final class Identifier extends AbstractRegexStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMaximumLength(): int
     {
         return 36;

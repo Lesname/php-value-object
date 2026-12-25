@@ -20,9 +20,6 @@ use Traversable;
  */
 abstract class AbstractCollectionValueObject implements IteratorAggregate, CollectionValueObject
 {
-    /** @var list<T> */
-    private readonly array $items;
-
     /**
      * @param list<T> $items
      *
@@ -31,7 +28,7 @@ abstract class AbstractCollectionValueObject implements IteratorAggregate, Colle
      *
      * @psalm-mutation-free
      */
-    public function __construct(array $items)
+    public function __construct(protected readonly array $items)
     {
         if (count($items) < static::getMinimumSize()) {
             throw new TooFewItems(static::getMinimumSize(), count($items));
@@ -40,8 +37,6 @@ abstract class AbstractCollectionValueObject implements IteratorAggregate, Colle
         if (count($items) > static::getMaximumSize()) {
             throw new TooManyItems(static::getMaximumSize(), count($items));
         }
-
-        $this->items = $items;
     }
 
     /**
@@ -50,9 +45,7 @@ abstract class AbstractCollectionValueObject implements IteratorAggregate, Colle
     #[Override]
     public function getIterator(): Traversable
     {
-        return (function () {
-            yield from $this->items;
-        })();
+        return (fn() => yield from $this->items)();
     }
 
     #[Override]

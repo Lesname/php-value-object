@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\String\Format\Uri;
 
 use Override;
+use NoDiscard;
 use LesValueObject\String\Format\AbstractStringFormatValueObject;
 
 /**
@@ -16,6 +17,7 @@ abstract class AbstractUri extends AbstractStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function isFormat(string $input): bool
     {
         $length = self::getStringLength($input);
@@ -37,12 +39,14 @@ abstract class AbstractUri extends AbstractStringFormatValueObject
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     abstract protected static function isSupportedScheme(string $scheme): bool;
 
     /**
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMinimumLength(): int
     {
         return 5;
@@ -52,6 +56,7 @@ abstract class AbstractUri extends AbstractStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMaximumLength(): int
     {
         return 999;

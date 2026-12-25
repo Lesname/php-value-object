@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\Composite\Signature;
 
 use Countable;
+use NoDiscard;
 use Traversable;
 use LesValueObject\ValueObject;
 use LesValueObject\Composite\CompositeValueObject;
@@ -33,11 +34,13 @@ interface SignatureCompositeValueObject extends CompositeValueObject, Countable,
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     public function get(string $key): ValueObject;
 
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     public function has(string $key): bool;
 
     /**
@@ -45,5 +48,6 @@ interface SignatureCompositeValueObject extends CompositeValueObject, Countable,
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function getSignature(): string;
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\String\Format;
 
 use Override;
+use NoDiscard;
 use LesValueObject\Attribute\DocExample;
 use LesValueObject\String\Format\Exception\UnknownVersion;
 
@@ -19,6 +20,7 @@ final class Ip extends AbstractStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function isFormat(string $input): bool
     {
         $length = self::getStringLength($input);
@@ -35,6 +37,7 @@ final class Ip extends AbstractStringFormatValueObject
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function local(int $version = 6): self
     {
         return match ($version) {
@@ -48,6 +51,7 @@ final class Ip extends AbstractStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMinimumLength(): int
     {
         return 2;
@@ -57,6 +61,7 @@ final class Ip extends AbstractStringFormatValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMaximumLength(): int
     {
         return 45;

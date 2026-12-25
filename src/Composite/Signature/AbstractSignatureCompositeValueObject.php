@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\Composite\Signature;
 
 use Override;
+use NoDiscard;
 use Traversable;
 use IteratorAggregate;
 use LesValueObject\ValueObject;
@@ -34,16 +35,16 @@ abstract class AbstractSignatureCompositeValueObject implements IteratorAggregat
      * @return Traversable<string, T>
      */
     #[Override]
+    #[NoDiscard]
     public function getIterator(): Traversable
     {
-        return (function () {
-            yield from $this->data;
-        })();
+        return (fn () => yield from $this->data)();
     }
 
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     #[Override]
     public function count(): int
     {
@@ -56,6 +57,7 @@ abstract class AbstractSignatureCompositeValueObject implements IteratorAggregat
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function get(string $key): ValueObject
     {
         return $this->data[$key] ?? throw new PropertyNotFound($key);
@@ -65,6 +67,7 @@ abstract class AbstractSignatureCompositeValueObject implements IteratorAggregat
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function has(string $key): bool
     {
         return array_key_exists($key, $this->data);
@@ -74,6 +77,7 @@ abstract class AbstractSignatureCompositeValueObject implements IteratorAggregat
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): mixed
     {
         return (object)$this->data;

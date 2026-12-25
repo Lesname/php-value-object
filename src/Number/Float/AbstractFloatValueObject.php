@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValueObject\Number\Float;
 
 use Override;
+use NoDiscard;
 use RoundingMode;
 use LesValueObject\Number\NumberValueObject;
 use LesValueObject\Number\Exception\MinOutBounds;
@@ -54,6 +55,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function round(int $precision = 0, RoundingMode $mode = RoundingMode::HalfAwayFromZero): float
     {
         return round($this->value, $precision, $mode);
@@ -63,6 +65,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function format(int $decimals, string $decimalSeparator = '.', string $thousandSeparator = ','): string
     {
         return number_format($this->value, $decimals, $decimalSeparator, $thousandSeparator);
@@ -71,6 +74,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     protected static function isMultipleOf(float | int $value, float | int $of): bool
     {
         if (is_int($value) && is_int($of) && $value % $of === 0) {
@@ -111,6 +115,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     private static function toFloatString(float $float): string
     {
         $string = (string)$float;
@@ -126,6 +131,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function __toString(): string
     {
         return (string)$this->value;
@@ -135,6 +141,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): float | int
     {
         return $this->value;
@@ -144,6 +151,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function isGreaterThan(NumberValueObject|float|int $value): bool
     {
         return $this->value > $this->getUsableValue($value);
@@ -153,6 +161,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function isLowerThan(NumberValueObject|float|int $value): bool
     {
         return $this->value < $this->getUsableValue($value);
@@ -162,6 +171,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function isSame(NumberValueObject|float|int $value): bool
     {
         return $this->getUsableValue($value) === $this->value;
@@ -171,6 +181,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function diff(NumberValueObject|float|int $with): float|int
     {
         if ($with instanceof NumberValueObject) {
@@ -184,6 +195,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function subtract(NumberValueObject|float|int $value): float | int
     {
         return $this->value - $this->getUsableValue($value);
@@ -193,6 +205,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function append(NumberValueObject|float|int $value): float | int
     {
         return $this->value + $this->getUsableValue($value);
@@ -201,6 +214,7 @@ abstract class AbstractFloatValueObject implements FloatValueObject
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     protected function getUsableValue(NumberValueObject|float|int $value): float | int
     {
         if (is_float($value) || is_int($value)) {
