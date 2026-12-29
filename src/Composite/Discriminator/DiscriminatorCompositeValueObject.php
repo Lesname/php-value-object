@@ -28,7 +28,7 @@ interface DiscriminatorCompositeValueObject extends CompositeValueObject
     /**
      * @return array<string, class-string<ValueObject>>
      *
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     #[NoDiscard]
     public static function getDiscriminatingMapping(): array;
